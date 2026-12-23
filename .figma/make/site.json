@@ -1,0 +1,10 @@
+{
+  "description": "Connects a project to a GitHub repository on a new branch, preserving the destination app, tests, files, and history for safe collaboration.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
