@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: auto;
+  height: auto;
+}
+
+/* Scrollbar styling - hide all scrollbars in phone frame */
+.phone-frame *::-webkit-scrollbar { display: none; }
+.phone-frame * { -ms-overflow-style: none; scrollbar-width: none; }
+.scroll-area::-webkit-scrollbar { display: none; }
+.scroll-area { -ms-overflow-style: none; scrollbar-width: none; }
+.h-scroll::-webkit-scrollbar { display: none; }
+.h-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+.recipe-scroll::-webkit-scrollbar { display: none; }
+.recipe-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Recipe scroll snap */
+.recipe-scroll {
+  scroll-snap-type: x proximity;
+  overflow-anchor: none;
+}
+.recipe-scroll > div > div {
+  scroll-snap-align: start;
+}
+
+/* Recipe nav left hidden by default */
+[class*="recipe-nav-left"] {
+  display: none !important;
+}
+[class*="recipe-nav-left"].show {
+  display: flex !important;
+}
+
+.recipe-nav-btn {
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.recipe-nav-btn:active {
+  transform: scale(0.92);
+}
+.recipe-nav-btn svg {
+  transition: transform 0.15s ease;
+}
+.recipe-nav-btn:active svg {
+  transform: scale(0.9);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 320px) {
+  body { padding: 12px; }
+  .phone-frame { width: calc(100vw - 24px); border-radius: 12px; }
+}
+
+@media (min-width: 321px) and (max-width: 480px) {
+  body { padding: 16px; }
+  .phone-frame { width: calc(100vw - 32px); border-radius: 16px; }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  body { padding: 24px; }
+  .phone-frame {
+    width: min(100vw - 48px, 393px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+  }
+}
+
+@media (min-width: 768px) {
+  body { padding: 32px; }
+}
+
+@container (max-width: 320px) {
+  .filter-chips { gap: 8px; padding: 0 8px; }
+  .product-card { font-size: 0.875rem; border-radius: 8px; }
+  .modern-drawer-panel { border-radius: 12px 12px 0 0; }
+}
+
+@container (min-width: 321px) and (max-width: 480px) {
+  .filter-chips { gap: 12px; padding: 0 12px; }
+  .product-card { border-radius: 10px; }
+}
+
+@container (min-width: 481px) {
+  .filter-chips { gap: 16px; padding: 0 16px; }
+  .product-card { border-radius: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-drawer-panel,
+  .modern-drawer-backdrop {
+    transition-duration: 150ms !important;
+    transition-delay: 0ms !important;
+  }
+  .modern-drawer-container {
+    transition-duration: 50ms !important;
+  }
+}
