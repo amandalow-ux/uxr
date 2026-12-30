@@ -1,0 +1,316 @@
+/* ===== HelloFresh Zest Design Tokens ===== */
+:root {
+  /* ── Page / Elevation ── */
+  --color-page-bg: #FAF8F3;
+  --color-elevation-bg: #FAF8F3;
+  --color-elevation-level-1: #EFE9DE;
+  --color-elevation-level-2: #E0D9CB;
+  --color-promo-foreground: #c62828;
+
+  /* Legacy aliases */
+  --background-cream: var(--color-page-bg);
+  --background-elevated: var(--color-elevation-level-1);
+  --color-factor-carbon-100: #f9f9f3;
+
+  /* ── Neutral Foreground ── */
+  --color-neutral-fg-default: #242424;
+  --color-neutral-fg-darker: #454545;
+  --color-neutral-fg-darkest: #024426;
+  --color-neutral-fg-base-alt: #4B4B4B;
+  --color-neutral-fg-inverse: #ffffff;
+  --color-neutral-fg-unselected: #656565;
+  --color-neutral-fg-disabled: #ADADAD;
+  --text-primary: var(--color-neutral-fg-default);
+  --text-secondary: #6B6B6B;
+  --text-tertiary: #9A9A9A;
+
+  /* ── Brand (Green) ── */
+  --color-brand-default: #067A46;
+  --color-brand-darker: #056835;
+  --color-brand-darkest: #035624;
+  --color-brand-bg: #067a46;
+  --color-brand-border-subtle: #8ccf9a;
+  --brand-green: var(--color-brand-default);
+  --brand-green-dark: var(--color-brand-darkest);
+  --color-brand-primary: #BBF06A;
+  --color-brand-green-500: var(--color-brand-default);
+
+  /* ── Interactive (Buttons / Controls) ── */
+  --color-interactive-default: #232323;
+  --color-interactive-hover: #353535;
+  --color-interactive-pressed: #4B4B4B;
+  --color-interactive-disabled-bg: #ADADAD;
+  --color-interactive-disabled-fg: #ffffff;
+  --color-interactive-secondary-hover-bg: #E3E3E3;
+  --color-interactive-secondary-pressed-bg: #D2D2D2;
+
+  /* ── Accent (Lime) ── */
+  --color-accent-default: #BBF06A;
+  --color-accent-darker: #96DC14;
+  --color-accent-darkest: #ABE343;
+  --brand-lime: var(--color-accent-darker);
+  --color-selected-bg-primary: var(--color-accent-default);
+
+  /* ── Reward (Gold) ── */
+  --color-reward-default: #c6ae00;
+  --color-reward-bg: #fffcd3;
+
+  /* ── Semantic Colors ── */
+  --color-success-default: #007838;
+  --color-success-light: #CBF5E7;
+  --color-error-default: #b30000;
+  --color-error-light: #FFD6D2;
+  --color-warning-default: #ce4500;
+  --color-warning-light: #FFDBA7;
+  --color-info-default: #00178c;
+  --color-info-light: #B2F1FF;
+
+  /* ── Tags ── */
+  --color-tag-interactive-bg: #EFE9DE;
+  --color-tag-interactive-fg: #242424;
+  --color-tag-static-bg-v0: #E0D9CB;
+  --color-tag-static-fg-v0: #024426;
+  --color-tag-static-bg-v1: #db1d1d;
+  --color-tag-static-fg-v1: #ffffff;
+  --color-tag-static-bg-v2: #067a46;
+  --color-tag-static-fg-v2: #ffffff;
+
+  /* ── Divider ── */
+  --color-divider: #E0E0E0;
+
+  /* ── Bottom Nav ── */
+  --color-bottom-nav-bg: #EFE9DE;
+  --color-bottom-nav-fg-selected: #024426;
+  --color-bottom-nav-fg-unselected: #656565;
+  --color-bottom-nav-indicator: #BBF06A;
+  --color-bottom-nav-fg-selected-store: #232323;
+  --color-bottom-nav-fg-unselected-store: #676767;
+
+  /* ── Button Component Tokens ── */
+  --color-button-primary-bg: var(--color-interactive-default);
+  --color-button-primary-bg-hover: var(--color-interactive-hover);
+  --color-button-primary-bg-pressed: var(--color-interactive-pressed);
+  --color-button-primary-fg: #ffffff;
+  --color-button-primary-bg-disabled: var(--color-interactive-disabled-bg);
+  --color-button-secondary-border: var(--color-interactive-default);
+  --color-button-secondary-bg-hover: var(--color-interactive-secondary-hover-bg);
+  --color-button-secondary-bg-pressed: var(--color-interactive-secondary-pressed-bg);
+  --color-button-secondary-fg: var(--color-interactive-default);
+  --color-button-negative-bg: #b30000;
+  --color-button-negative-bg-hover: #970000;
+  --color-button-negative-bg-pressed: #7c0000;
+  --button-padding-x: 1.5rem;
+  --button-padding-y: 0.75rem;
+  --button-radius: var(--radius-md);
+
+  /* Legacy button aliases */
+  --color-button-brand-bg-disabled: var(--color-interactive-disabled-bg);
+  --color-button-brand-fg: #ffffff;
+  --color-button-border: #024426;
+
+  /* ── Badge Component Tokens ── */
+  --color-badge-positive-bg: #007838;
+  --color-badge-negative-bg: #b30000;
+  --color-badge-warning-bg: #ce4500;
+  --color-badge-info-bg: #00178c;
+  --color-badge-neutral-bg: #242424;
+  --color-badge-reward-bg: #c6ae00;
+  --color-badge-border: #FAF8F3;
+  --color-badge-fg: #ffffff;
+  --badge-padding-x: 0.5rem;
+  --badge-radius: 62.4375rem;
+
+  /* ── Card Component Tokens ── */
+  --color-card-elevated-bg: #ffffff;
+  --color-card-outlined-bg: #FAF8F3;
+  --color-card-outlined-border: #C1C1C1;
+  --color-card-selectable-bg: #EFE9DE;
+  --color-card-selectable-hover-bg: #E0D9CB;
+  --color-card-selectable-selected-bg: #BBF06A;
+  --color-card-navigational-hover-border: #232323;
+  --card-radius: var(--radius-lg);
+
+  /* ── Tall Card (Zest BAU) ── */
+  --color-tall-card-bg: var(--color-elevation-bg);
+  --color-tall-card-selected-bg: var(--color-card-selectable-bg);
+  --color-tall-card-label-bg: #353535;
+  --color-tall-card-label-fg: #ffffff;
+  --color-tall-card-tag-bg: var(--color-tag-interactive-bg);
+  --color-tall-card-tag-fg: var(--color-tag-interactive-fg);
+  --color-tall-card-stepper-cell-bg: var(--color-stepper-bg);
+  --color-tall-card-stepper-count-bg: var(--color-elevation-bg);
+  --color-tall-card-stepper-border: var(--color-interactive-default);
+
+  /* ── Number Stepper ── */
+  --color-stepper-bg: #EFE9DE;
+  --color-stepper-border: #232323;
+  --color-stepper-selected-bg: #EFE9DE;
+
+  /* ── Icon Button Toggle ── */
+  --color-icon-btn-toggle-bg: #024426;
+  --color-icon-btn-toggle-fg: #ffffff;
+
+  /* ── Benefits ── */
+  --color-benefits: #b5e7ba;
+  --color-purple-100: #f7e9ff;
+
+  /* ── Tab Group ── */
+  --color-tab-fg-selected: #232323;
+  --color-tab-fg-unselected: #242424;
+  --color-tab-border-selected: #232323;
+  --color-tab-border-unselected: #E0E0E0;
+  --tab-border-width-selected: 0.25rem;
+  --tab-padding: 1rem;
+  --tab-gap-x: 0.5rem;
+  --tab-gap-y: 0.25rem;
+
+  /* ── Dialog ── */
+  --dialog-overlay: rgba(0, 0, 0, 0.5);
+  --dialog-bg: var(--color-page-bg);
+  --dialog-fg: var(--color-neutral-fg-default);
+  --dialog-padding: 1rem;
+  --dialog-gap-1: 1.5rem;
+  --dialog-gap-2: 1rem;
+  --dialog-radius: var(--radius-lg);
+
+  /* ── Spacing Scale (Zest production) ── */
+  --space-zero: 0;
+  --space-xxs: 0.25rem;   /* 4px */
+  --space-xs: 0.5rem;     /* 8px */
+  --space-sm-1: 0.75rem;  /* 12px */
+  --space-sm-2: 1rem;     /* 16px */
+  --space-md-1: 1.5rem;   /* 24px */
+  --space-md-2: 2rem;     /* 32px */
+  --space-md-3: 2.5rem;   /* 40px */
+  --space-lg-1: 3rem;     /* 48px */
+  --space-lg-2: 3.5rem;   /* 56px */
+  --space-lg-3: 4rem;     /* 64px */
+  --space-xl-1: 5rem;     /* 80px */
+  --space-xl-2: 6rem;     /* 96px */
+  --space-xxl: 10rem;     /* 160px */
+
+  /* Legacy spacing aliases (backward compat) */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Semantic Spacing */
+  --section-margin: var(--space-sm-2);
+  --swimlane-gap: 10px;
+  --card-gap: 12px;
+  --market-swimlane-gap: 10px;
+  --container-padding: var(--space-sm-2);
+  --item-gap: var(--space-xs);
+  --grid-gap: var(--space-sm-1);
+  --title-margin: var(--space-sm-2);
+
+  /* Market-specific spacing */
+  --market-section-margin-top: var(--space-xs);
+  --market-section-margin-bottom: var(--space-sm-1);
+  --market-section-padding: var(--space-sm-1) var(--container-padding);
+
+  /* Legacy named spacing */
+  --spacing-none: 0px;
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm-1: 12px;
+  --spacing-sm-2: 16px;
+  --spacing-md-1: 24px;
+
+  /* ── Corner Radius (Zest production) ── */
+  --radius-zero: 0;
+  --radius-sm: 0.25rem;           /* 4px — tags, toasts */
+  --radius-md: 0.5rem;            /* 8px — buttons, inputs */
+  --radius-lg: 0.75rem;           /* 12px — cards, dialogs */
+  --radius-xl: 1rem;              /* 16px */
+  --radius-pill: 62.4375rem;      /* fully rounded — nav, badges */
+
+  /* Legacy radius aliases */
+  --radius-card: var(--radius-lg);
+  --radius-button: var(--radius-md);
+  --radius-tag-rect: var(--radius-sm);
+  --radius-tag-pill: 999px;
+  --radius-stepper: var(--radius-md);
+  --radius-dialog: var(--radius-lg);
+
+  /* ── Shadows (Zest production) ── */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 3px 8px 0 rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 1px 4px 0 rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+
+  /* ── Border Width ── */
+  --border-width-default: 0.0625rem;  /* 1px */
+  --border-width-bold: 0.125rem;      /* 2px */
+  --border-width-boldest: 0.25rem;    /* 4px */
+
+  /* ── Secondary Button ── */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-border: 1px solid var(--color-interactive-default);
+  --btn-secondary-color: var(--color-interactive-default);
+  --btn-secondary-radius: var(--radius-md);
+  --btn-secondary-font-size: 14px;
+  --btn-secondary-font-weight: var(--fw-semibold);
+  --btn-secondary-padding: 12px;
+
+  /* ── Typography (Zest production) ── */
+  --font-body: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  --font-headline: 'Agrandir', Verdana, Geneva, sans-serif;
+  --font-cta: 'Source Sans Pro', 'Helvetica', 'Arial', sans-serif;
+  --font-display: 'Agrandir', Verdana, Geneva, sans-serif;
+
+  /* Line Heights */
+  --lh-xs: 1rem;      /* 16px */
+  --lh-sm: 1.25rem;   /* 20px */
+  --lh-md: 1.5rem;    /* 24px */
+  --lh-lg: 2rem;      /* 32px */
+  --lh-xl: 2.5rem;    /* 40px */
+
+  /* Font Sizes */
+  --fs-xs: 0.75rem;   /* 12px */
+  --fs-sm: 0.875rem;  /* 14px */
+  --fs-md: 1rem;      /* 16px */
+  --fs-lg: 1.25rem;   /* 20px */
+  --fs-xl: 1.5rem;    /* 24px */
+  --fs-xxl: 2rem;     /* 32px — headline-lg mobile */
+  --fs-display: 2.5rem; /* 40px */
+
+  /* Font Weights (Zest production) */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-headline: 500;
+  --fw-body: 400;
+  --fw-body-bold: 700;
+  --fw-display: 700;
+
+  /* ── Animation ── */
+  --ease-ios-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-ios-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-ios-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --duration-drawer-enter: 340ms;
+  --duration-drawer-exit: 280ms;
+  --duration-backdrop: 200ms;
+
+  /* ── Responsive Breakpoints ── */
+  --bp-xs: 320px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+
+  /* ── Premium ── */
+  --color-premium-bg: #03331D;
+  --color-premium-card-bg: #f5efe7;
+  --color-premium-badge-bg: #1d1d1d;
+  --color-premium-quote-bg: #EFE9DE;
+  --color-premium-page-bg: #024426;
+  --color-premium-eyebrow: #67c98a;
+}

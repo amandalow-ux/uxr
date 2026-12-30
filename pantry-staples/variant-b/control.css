@@ -1,0 +1,15 @@
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; padding: 0; background: #000; }
+#root { flex: none; width: calc(402px * var(--phone-scale, 1)); height: calc(874px * var(--phone-scale, 1)); }
+.phone-bezel { width: 402px; height: 874px; margin: 0; border: 0; transform: scale(var(--phone-scale, 1)); transform-origin: top left; overflow: hidden; background: #faf8f3; border-radius: 40px; }
+.phone-bezel::before, .phone-bezel::after { display: none; }
+.phone-notch { display: none; }
+.phone-frame { width: 402px; height: 874px; position: relative; overflow: hidden; border-radius: inherit; }
+.phone-bezel .phone-frame { border-radius: inherit !important; }
+.menu-market-tabs { display: flex; gap: 12px; padding: 8px 16px 0; background: #faf8f3; }
+.menu-market-tabs button { flex: 1; min-width: 0; padding: 10px 0 11px; border: 0; border-bottom: 4px solid #efede7; background: transparent; color: #232323; font-family: var(--font-body); font-size: 16px; white-space: nowrap; }
+.menu-market-tabs button[aria-selected="true"] { border-bottom-color: #111; font-weight: 700; }
+.market-baseline-frame { display: block; width: 100%; height: 670px; border: 0; }
+[data-control-target] { cursor: pointer; }
+[data-control-target]:focus-visible { outline: 3px solid #067a46; outline-offset: -3px; }
+@media (max-width: 768px) { .phone-bezel { border-radius: 0; } }

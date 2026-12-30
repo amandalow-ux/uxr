@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Illustration">
+<path id="Back" d="M34.92 0L24 18.2609L38.4742 36L60 0H34.92Z" fill="#067A46"/>
+<path id="Back_2" d="M27.08 0L38 18.2609L23.5258 36L2 0H27.08Z" fill="#96DC14"/>
+<ellipse id="Outer" cx="32" cy="40" rx="24" ry="24" fill="#DFBE12"/>
+<path id="Inner" d="M52 40C52 51.0457 43.0457 60 32 60C20.9543 60 12 51.0457 12 40C12 28.9543 20.9543 20 32 20C43.0457 20 52 28.9543 52 40Z" fill="#C7A301"/>
+<path id="Inner (Stroke)" d="M32 21C21.5066 21 13 29.5066 13 40C13 50.4934 21.5066 59 32 59C42.4934 59 51 50.4934 51 40C51 29.5066 42.4934 21 32 21ZM11 40C11 28.402 20.402 19 32 19C43.598 19 53 28.402 53 40C53 51.598 43.598 61 32 61C20.402 61 11 51.598 11 40Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F0DB4E"/>
+<path id="Star" d="M32 24.12L36.1532 33.5875L46 34.815L38.72 41.8938L40.6525 52.12L32 47.0275L23.3475 52.12L25.28 41.8938L18 34.815L27.8468 33.5875L32 24.12Z" fill="#FDF6C1"/>
+</g>
+</svg>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-section="upsell-screen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Add-ons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop-addons.css">
+  <script>
+    var marketParams = new URLSearchParams(location.search);
+    if (marketParams.has('marketWidgets')) document.documentElement.classList.add('market-widgets-view');
+  </script>
+  <style>
+    #marketScreenFrame { display: block; width: 393px; height: 852px; border: 0; border-radius: 44px; background: transparent; }
+    #marketScreenFrame[hidden] { display: none; }
+    .market-widgets-view, .market-widgets-view body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #FAF8F3; }
+    .market-widgets-view .shell-stage, .market-widgets-view .stage-row, .market-widgets-view .device-scale, .market-widgets-view .device-frame, .market-widgets-view .screen { width: 100%; height: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; transform: none; box-shadow: none; }
+    .market-widgets-view .stage-row { display: block; }
+    .market-widgets-view .stage-aside, .market-widgets-view .dynamic-island, .market-widgets-view .status-bar, .market-widgets-view .tab-bar, .market-widgets-view .home-indicator, .market-widgets-view .market-header, .market-widgets-view #marketReorderCarousel { display: none; }
+    .market-widgets-view #page-market .market-section-head:has(+ #marketReorderCarousel) { display: none; }
+    .market-widgets-view .page { bottom: 0; }
+    .market-widgets-view #page-market .page-inner { padding-top: 0; }
+    .market-widgets-view #page-market .market-category-row { position: sticky; top: 0; z-index: 10; padding-top: 8px; }
+    .market-widgets-view #page-market .premium-addons,
+    .market-widgets-view #page-market .snack-banner { display: none; }
+    .market-widgets-view .market-bottom-bar { bottom: 0; }
+    .market-q1-home #page-market .page-inner > :not(#q1Browse) { display: none !important; }
+    .market-readonly-category .product-card .add-btn,
+    .market-readonly-category .product-card .qty-stepper,
+    .market-readonly-category .fav-card__add,
+    .market-readonly-category .fav-card__stepper,
+    .market-readonly-category #market-bottom-bar { display: none !important; }
+    .market-readonly-category #page-market .product-card .img-wrap { cursor: default; pointer-events: none; }
+    #q1Browse[hidden], #q1Back[hidden] { display: none; }
+    .q1-browse { padding: 8px 16px 36px; color: var(--color-neutral-foreground-strongest); }
+    .q1-browse__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .q1-browse h2 { margin: 0; font-family: var(--font-family-primary); font-size: 20px; }
+    .q1-browse__actions { display: flex; align-items: center; gap: 8px; }
+    .q1-browse__actions .market-sort-btn { width: 36px; height: 36px; background: transparent; }
+    .q1-browse__actions .market-sort-btn svg { width: 20px; height: 20px; }
+    .q1-browse__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 10px; }
+    .q1-browse__tile { min-width: 0; padding: 0; border: 0; background: transparent; color: var(--color-neutral-foreground-strongest); font-family: var(--font-family-secondary); font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer; }
+    .q1-browse { --card-navigational-filled-bcg-default: #efe9de; --card-navigational-filled-bcg-press: #d3cab7; --card-border-radius: 12px; }
+    .q1-browse__image { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border-radius: var(--card-border-radius); background: var(--card-navigational-filled-bcg-default); margin-bottom: 8px; }
+    .q1-browse__tile:active .q1-browse__image { background: var(--card-navigational-filled-bcg-press); }
+    .q1-browse__art { position: relative; display: flex; align-items: center; justify-content: center; width: 70%; height: 70%; overflow: hidden; }
+    .q1-browse__art > img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .q1-browse__art--discount > img { max-width: none; max-height: none; width: 128%; height: 128%; transform: rotate(-45deg); }
+    .q1-browse__beyond { position: absolute; inset: 10% 7.5% 10% 12.5%; }
+    .q1-browse__beyond span { position: absolute; }
+    .q1-browse__beyond-sweet-potato { inset: 19.3% 0 40.28% 60.63%; }
+    .q1-browse__beyond-spring-onion { inset: 1% 32.11% 23.26% 27.76%; }
+    .q1-browse__beyond-bell-pepper { inset: 22.6% 18.08% 37.87% 51.34%; }
+    .q1-browse__beyond-radish { inset: 16.79% 77.48% 43.36% 0.92%; }
+    .q1-browse__beyond-onion { inset: 27.79% 52.97% 47.78% 20.66%; }
+    .q1-browse__beyond-box { inset: 42.71% 6.48% -0.17% 0; }
+    .q1-browse__beyond img { display: block; width: 100%; height: 100%; }
+    .q1-browse__tile:focus-visible, .q1-browse__actions button:focus-visible, .q1-back:focus-visible { outline: 2px solid var(--color-status-success); outline-offset: 3px; }
+    .q1-back { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 16px; padding: 0; border: 0; background: transparent; font: 600 16px var(--font-family-secondary); color: var(--color-neutral-foreground-strongest); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="shell-stage" aria-label="Shop Add-ons prototype">
+    <div class="stage-row">
+      <div class="device-scale"><div class="device-frame"><div class="screen" id="screen">
+
+      
+      <div class="dynamic-island" aria-hidden="true"></div>
+
+      
+      <div class="status-bar" id="statusBar" aria-hidden="true">
+        <span class="time">9:41</span>
+        <span class="icons">
+          <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M1 11h2v3H1zm4-2h2v5H5zm4-3h2v8H9zm4-3h2v11h-2z"></path></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 3C5.2 3 2.7 4 .8 5.7L8 14l7.2-8.3C13.3 4 10.8 3 8 3z"></path></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="12" height="8" rx="2" stroke="currentColor" fill="none"></rect><rect x="2.5" y="5.5" width="9" height="5" rx="1"></rect><path d="M14 6.5v3"></path></svg>
+        </span>
+      </div>
+
+      
+      <section class="page" id="page-market" data-idea="q4" data-zest-component="custom" data-zest-note="HelloFresh Market / Shop Add-ons">
+        <div class="page-inner">
+          <section class="q1-browse" id="q1Browse" aria-labelledby="q1BrowseTitle" hidden>
+            <div class="q1-browse__heading">
+              <h2 id="q1BrowseTitle">Browse Add-ons</h2>
+              <div class="q1-browse__actions">
+                <button type="button" class="market-sort-btn market-search-btn" data-opens-addon-search aria-label="Search add-ons" data-zest-component="IconButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.35-4.35"></path></svg></button>
+                <button type="button" class="market-sort-btn" data-opens-market-filter aria-label="Filter add-ons" data-zest-component="IconButton"><svg viewBox="0 0 24 24" fill="none" stroke="#232323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="6" y1="12" x2="18" y2="12"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg></button>
+              </div>
+            </div>
+            <div class="q1-browse__grid" id="q1CategoryGrid"></div>
+          </section>
+          <button type="button" class="q1-back" id="q1Back" hidden><span aria-hidden="true">←</span> All categories</button>
+
+          
+          <div class="market-header" data-zest-component="custom" data-zest-note="MarketHeader">
+            <button class="back-btn" aria-label="Back to Menu" data-zest-component="BackButton">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m5.586 12 8.485-8.485 1.414 1.414-7.07 7.07 7.07 7.072-1.414 1.414L5.586 12Z"></path></svg>
+            </button>
+            <span class="title">Shop Add-ons</span>
+          </div>
+
+          
+          <div class="market-category-row" role="tablist" aria-label="Add-on categories">
+            
+            <button class="market-search-field" data-opens-addon-search="" data-zest-component="TextInput" data-zest-note="Search field, empty state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.35-4.35"></path></svg>
+              <span class="market-search-field__placeholder">Search add-ons</span>
+            </button>
+            
+            <button class="market-sort-btn market-search-btn" aria-label="Search add-ons" data-opens-addon-search="" data-zest-component="IconButton">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.35-4.35"></path></svg>
+            </button>
+            
+            <button class="market-sort-btn" aria-label="Filter add-ons" data-opens-market-filter="" data-zest-component="IconButton">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#232323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="6" y1="12" x2="18" y2="12"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+            </button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Weekly Deals</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">New &amp; Bestsellers</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Appetizers &amp; More</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Breakfasts</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Desserts</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Lunch</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Proteins</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Healthy Dog Food</button>
+            <button class="market-chip" role="tab" aria-selected="false" data-zest-component="Chip">Beyond the Box</button>
+          </div>
+
+          
+
+          
+          <div class="market-section-head">
+            <div class="titles">
+              <h2>Order these again this week</h2>
+              <span class="subtitle">Based on your past orders</span>
+            </div>
+            <button class="show-more" data-zest-component="TextButton">Show all</button>
+          </div>
+
+          
+          <div class="market-reorder-carousel" id="marketReorderCarousel">
+            <article class="fav-card" data-product="wing-sampler" data-price="10.99">
+              <div class="fav-card__img">
+                <img src="images/market-wing-sampler.jpg" alt="Wing Sampler" loading="lazy">
+                <button type="button" class="fav-card__add stepper-plus" aria-label="Add Wing Sampler to order" data-zest-component="Button" data-zest-variant="secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14"></path></svg>
+                </button>
+                <div class="fav-card__stepper" role="group" aria-label="Quantity" data-zest-component="NumberStepper" data-zest-size="xs">
+                  <button type="button" class="fav-card__stepper-dec" aria-label="Remove one Wing Sampler"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h10v2H3z"></path></svg></button>
+                  <span class="fav-card__qty" aria-hidden="true">1</span>
+                  <button type="button" class="fav-card__stepper-inc" aria-label="Add another Wing Sampler"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h2v4h4v2H9v4H7V9H3V7h4z"></path></svg></button>
+                </div>
+              </div>
+              <div class="fav-card__body">
+                <span class="fav-card__name">Wing Sampler</span>
+                <span class="fav-card__price">$10.99</span>
+              </div>
+            </article>
+            <article class="fav-card" data-product="chocolate-chip-cookie-skillet" data-price="3.99">
+              <div class="fav-card__img">
+                <img src="images/market-chocolate-chip-cookie-skillet.jpg" alt="Chocolate Chip Cookie Skillet" loading="lazy">
+                <button type="button" class="fav-card__add stepper-plus" aria-label="Add Chocolate Chip Cookie Skillet to order" data-zest-component="Button" data-zest-variant="secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14"></path></svg>
+                </button>
+                <div class="fav-card__stepper" role="group" aria-label="Quantity" data-zest-component="NumberStepper" data-zest-size="xs">
+                  <button type="button" class="fav-card__stepper-dec" aria-label="Remove one Chocolate Chip Cookie Skillet"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h10v2H3z"></path></svg></button>
+                  <span class="fav-card__qty" aria-hidden="true">1</span>
+                  <button type="button" class="fav-card__stepper-inc" aria-label="Add another Chocolate Chip Cookie Skillet"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h2v4h4v2H9v4H7V9H3V7h4z"></path></svg></button>
+                </div>
+              </div>
+              <div class="fav-card__body">
+                <span class="fav-card__name">Chocolate Chip Cookie Skillet</span>
+                <span class="fav-card__price">$3.99</span>
+              </div>
+            </article>
+            <article class="fav-card" data-product="cinnamon-rolls" data-price="4.49">
+              <div class="fav-card__img">
+                <img src="images/market-cinnamon-roll.jpg" alt="Cinnamon Rolls" loading="lazy">
+                <button type="button" class="fav-card__add stepper-plus" aria-label="Add Cinnamon Rolls to order" data-zest-component="Button" data-zest-variant="secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14"></path></svg>
+                </button>
+                <div class="fav-card__stepper" role="group" aria-label="Quantity" data-zest-component="NumberStepper" data-zest-size="xs">
+                  <button type="button" class="fav-card__stepper-dec" aria-label="Remove one Cinnamon Rolls"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h10v2H3z"></path></svg></button>
+                  <span class="fav-card__qty" aria-hidden="true">1</span>
+                  <button type="button" class="fav-card__stepper-inc" aria-label="Add another Cinnamon Rolls"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h2v4h4v2H9v4H7V9H3V7h4z"></path></svg></button>
+                </div>
+              </div>
+              <div class="fav-card__body">
+                <span class="fav-card__name">Cinnamon Rolls</span>
+                <span class="fav-card__price">$4.49</span>
+              </div>
+            </article>
+            <article class="fav-card" data-product="creamy-mashed-potatoes" data-price="3.49">
+              <div class="fav-card__img">
+                <img src="images/market-mashed-potatoes.jpg" alt="Creamy Mashed Potatoes" loading="lazy">
+                <button type="button" class="fav-card__add stepper-plus" aria-label="Add Creamy Mashed Potatoes to order" data-zest-component="Button" data-zest-variant="secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14"></path></svg>
+                </button>
+                <div class="fav-card__stepper" role="group" aria-label="Quantity" data-zest-component="NumberStepper" data-zest-size="xs">
+                  <button type="button" class="fav-card__stepper-dec" aria-label="Remove one Creamy Mashed Potatoes"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h10v2H3z"></path></svg></button>
+                  <span class="fav-card__qty" aria-hidden="true">1</span>
+                  <button type="button" class="fav-card__stepper-inc" aria-label="Add another Creamy Mashed Potatoes"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h2v4h4v2H9v4H7V9H3V7h4z"></path></svg></button>
+                </div>
+              </div>
+              <div class="fav-card__body">
+                <span class="fav-card__name">Creamy Mashed Potatoes</span>
+                <span class="fav-card__price">$3.49</span>
+              </div>
+            </article>
+          </div>
+
+          
+          <div class="upsell-rails">
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Weekly deals</h2>
+                <span class="subtitle">This week’s prices</span>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailDeals"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>New &amp; Bestsellers</h2>
+                <span class="subtitle">Added this week and what sells most</span>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailNewBest"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Appetizers &amp; More</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailAppetizers"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Breakfasts</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailBreakfasts"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Desserts</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailDesserts"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Lunch</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailLunch"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Proteins</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailProteins"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Healthy Dog Food</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailDogFood"></div>
+          </div>
+          <div class="upsell-rail">
+            <div class="market-section-head">
+              <div class="titles">
+                <h2>Beyond the Box</h2>
+              </div>
+              <button class="show-more" data-zest-component="TextButton">Show all</button>
+            </div>
+            <div class="market-reorder-carousel" id="upsellRailBeyondBox"></div>
+          </div>
+          </div>
+
+          
+          <section class="premium-section premium-addons" id="premiumAddons" aria-labelledby="premiumAddonsTitle" data-zest-component="custom" data-zest-note="Premium add-ons mosaic, adapted from aov-q2-mobile">
+            <div class="premium-section-head">
+              <div class="premium-section-head__copy">
+                <h3 id="premiumAddonsTitle">A little extra, a lot to love</h3>
+                <p class="premium-section-sub">Rich sides and indulgent desserts for your next dinner.</p>
+              </div>
+              <div class="nav" aria-label="Premium add-ons carousel controls">
+                <button type="button" aria-label="Previous premium add-ons" data-premium-prev disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" aria-label="Next premium add-ons" data-premium-next><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <div class="premium-carousel" data-premium-carousel role="region" aria-label="Premium add-on inspiration" tabindex="0">
+              <div class="premium-video"><img src="images/premium-addons/truffle-lobster-mac-cheese.jpg" alt="Truffle Lobster Mac &amp; Cheese with a golden panko topping" loading="lazy"></div>
+              <div class="premium-stack">
+                <div class="tile"><img src="images/premium-addons/cheesecakes-lava-cakes.jpg" alt="Vanilla Delight Cheesecakes &amp; Lava Cakes" loading="lazy"></div>
+                <div class="tile"><img src="images/premium-addons/decadent-dessert-bundle.jpg" alt="Decadent Dessert Bundle" loading="lazy"></div>
+              </div>
+              <div class="premium-quote">
+                <div class="img"><img src="images/premium-addons/cheesecakes-lava-cakes.jpg" alt="Vanilla cheesecakes and chocolate lava cakes" loading="lazy"></div>
+                <div class="quote"><p>Start with dinner. Finish with something special.</p></div>
+              </div>
+              <div class="premium-stack">
+                <div class="tile"><img src="images/premium-addons/truffle-lobster-mac-cheese.jpg" alt="Lobster mac and cheese" loading="lazy"></div>
+                <button type="button" class="tile premium-view-all" data-premium-open>
+                  <img src="images/premium-addons/decadent-dessert-bundle.jpg" alt="" loading="lazy">
+                  <span class="overlay"><span class="circle" aria-hidden="true">→</span><span class="label">Explore add-ons</span></span>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="premium-cta" data-premium-open data-zest-component="Button" data-zest-variant="secondary">Explore add-ons</button>
+          </section>
+
+          <div class="market-section-head all-addons-head">
+            <div class="titles">
+              <h2>All Add-ons</h2>
+            </div>
+          </div>
+
+          
+          <div class="store-grid">
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="truffle-spinach-dip" data-price="7.99" data-filters="fresh-values appetizers vegetarian milk" data-sort-price="7.99" data-sort-bestseller="4">
+              <div class="img-wrap">
+                <div class="product-badges">
+                  <span class="meal-tag">Fresh Values</span>
+                </div>
+                <img src="images/market-truffle-spinach-dip.jpg" alt="Black Truffle Spinach Artichoke Dip">
+              </div>
+              <div class="card-body">
+                <div class="product-name">Black Truffle Spinach Artichoke Dip</div>
+                <div class="product-meta">
+                  <span>10 oz</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$7.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add Black Truffle Spinach Artichoke Dip to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="mac-and-cheese" data-price="6.99" data-filters="appetizers vegetarian milk wheat" data-sort-price="6.99" data-sort-bestseller="3">
+              <div class="img-wrap">
+                <img src="images/market-mac-and-cheese.jpg" alt="White Cheddar Mac &amp; Cheese">
+              </div>
+              <div class="card-body">
+                <div class="product-name">White Cheddar Mac &amp; Cheese</div>
+                <div class="product-meta">
+                  <span>Serves 2</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$6.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add White Cheddar Mac and Cheese to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="honey-butter-cornbread" data-price="4.99" data-filters="appetizers vegetarian milk wheat" data-sort-price="4.99" data-sort-bestseller="5">
+              <div class="img-wrap">
+                <img src="images/market-honey-butter-cornbread.jpg" alt="Honey Butter Cornbread">
+              </div>
+              <div class="card-body">
+                <div class="product-name">Honey Butter Cornbread</div>
+                <div class="product-meta">
+                  <span>4 pieces</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$4.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add Honey Butter Cornbread to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="buffalo-chicken-wings" data-price="8.99" data-filters="appetizers protein high-protein spicy" data-sort-price="8.99" data-sort-bestseller="1">
+              <div class="img-wrap">
+                <div class="product-badges">
+                  <span class="meal-tag">Bestseller</span>
+                </div>
+                <img src="images/market-buffalo-chicken-wings.jpg" alt="Cajun-Style Chicken Wings">
+              </div>
+              <div class="card-body">
+                <div class="product-name">Cajun-Style Chicken Wings</div>
+                <div class="product-meta">
+                  <span>10 oz</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$8.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add Cajun-Style Chicken Wings to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="garlic-bread" data-price="3.99" data-filters="appetizers vegetarian milk wheat" data-sort-price="3.99" data-sort-bestseller="7">
+              <div class="img-wrap">
+                <img src="images/market-garlic-bread.jpg" alt="Garlic Bread">
+              </div>
+              <div class="card-body">
+                <div class="product-name">Garlic Bread</div>
+                <div class="product-meta">
+                  <span>2 loaves</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$3.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add Garlic Bread to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="bbq-pulled-pork" data-price="9.99" data-filters="protein high-protein pork" data-sort-price="9.99" data-sort-bestseller="2">
+              <div class="img-wrap">
+                <img src="images/market-bbq-pulled-pork.jpg" alt="BBQ Pulled Pork">
+              </div>
+              <div class="card-body">
+                <div class="product-name">BBQ Pulled Pork</div>
+                <div class="product-meta">
+                  <span>12 oz</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$9.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add BBQ Pulled Pork to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="mini-cheesecake" data-price="5.49" data-filters="desserts vegetarian milk wheat" data-sort-price="5.49" data-sort-bestseller="6">
+              <div class="img-wrap">
+                <div class="product-badges">
+                  <span class="meal-tag">New</span>
+                </div>
+                <img src="images/market-mini-cheesecake.jpg" alt="Mini Cheesecakes">
+              </div>
+              <div class="card-body">
+                <div class="product-name">Mini Cheesecakes</div>
+                <div class="product-meta">
+                  <span>4 pack</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$5.49</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add Mini Cheesecakes to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="wing-sampler" data-price="10.99" data-filters="appetizers protein high-protein spicy" data-sort-price="10.99" data-sort-bestseller="8">
+              <div class="img-wrap">
+                <img src="images/market-wing-sampler.jpg" alt="Wing Sampler">
+              </div>
+              <div class="card-body">
+                <div class="product-name">Wing Sampler</div>
+                <div class="product-meta">
+                  <span>16 oz</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="addon-price">$10.99</span>
+                <button type="button" class="add-btn stepper-plus" aria-label="Add Wing Sampler to order" data-zest-component="Button" data-zest-variant="secondary">Add</button>
+              </div>
+            </article>
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="cinnamon-rolls" data-price="4.49">
+              <div class="img-wrap"><img src="images/market-cinnamon-roll.jpg" alt="Cinnamon Rolls" loading="lazy"></div>
+              <div class="card-body"><div class="product-name">Cinnamon Rolls</div></div>
+              <div class="card-footer"><span class="addon-price">$4.49</span><button type="button" class="add-btn stepper-plus" aria-label="Add Cinnamon Rolls to order" data-zest-component="Button" data-zest-variant="secondary">Add</button></div>
+            </article>
+            <article class="product-card" data-zest-component="Card" data-zest-variant="addon" data-product="chocolate-chip-cookie-skillet" data-price="3.99">
+              <div class="img-wrap"><img src="images/market-chocolate-chip-cookie-skillet.jpg" alt="Chocolate Chip Cookie Skillet" loading="lazy"></div>
+              <div class="card-body"><div class="product-name">Chocolate Chip Cookie Skillet</div></div>
+              <div class="card-footer"><span class="addon-price">$3.99</span><button type="button" class="add-btn stepper-plus" aria-label="Add Chocolate Chip Cookie Skillet to order" data-zest-component="Button" data-zest-variant="secondary">Add</button></div>
+            </article>
+            <button type="button" class="snack-banner" id="snackBanner" aria-label="Snack time, sorted. Explore snacks">
+              <img src="images/snack-board.jpg" alt="A HelloFresh snack board with pretzel bites, cheese, fruit and savory bites" loading="lazy">
+              <span class="snack-banner__content">
+                <span class="snack-banner__title">Snack time, sorted</span>
+                <span class="snack-banner__row"><span>Stock up on sweet treats and savory bites for whenever hunger hits.</span><span class="snack-banner__arrow" aria-hidden="true">›</span></span>
+              </span>
+            </button>
+          </div>
+          <p id="marketEmptyState" role="status" hidden>No add-ons in this category yet.</p>
+
+          <div style="height: 100px;"></div>
+        </div>
+      </section>
+
+      
+      <div class="market-bottom-bar" id="market-bottom-bar" data-zest-component="custom" data-zest-note="MarketBottomBar" hidden="">
+        <button class="review-order-btn" aria-label="Review order" data-zest-component="Button" data-zest-variant="secondary">
+          <span class="review-order-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M2 5h2.135l2.467 14h1.584a2.01 2.01 0 0 0-.264 1c0 1.105.884 2 1.974 2 1.09 0 1.974-.895 1.974-2a2.01 2.01 0 0 0-.264-1h4.477a2.01 2.01 0 0 0-.264 1c0 1.105.883 2 1.974 2 1.09 0 1.974-.895 1.974-2a2.01 2.01 0 0 0-.264-1h1.25v-2H8.256l-.352-2h11.775L22 5H6.14l-.352-2H2v2Zm4.493 2 1.057 6h10.564l1.393-6H6.494Z"></path></svg>
+            <span class="review-order-btn__badge" id="cart-badge-market">1</span>
+          </span>
+          <span class="review-order-btn__label">Review order</span>
+        </button>
+      </div>
+
+      
+      <section class="page" id="page-addon-search" data-zest-component="custom" data-zest-note="Add-ons search entry screen (static)">
+        <div class="page-inner">
+
+          
+          <div class="addon-search__header" data-zest-component="custom" data-zest-note="SearchHeader">
+            <button class="back-btn" aria-label="Back to Shop Add-ons" data-closes-addon-search="" data-zest-component="BackButton">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m5.586 12 8.485-8.485 1.414 1.414-7.07 7.07 7.07 7.072-1.414 1.414L5.586 12Z"></path></svg>
+            </button>
+            <span class="title">Wed, September 30th</span>
+          </div>
+
+          
+          <div class="addon-search__field-wrap">
+            <div class="addon-search__field" data-zest-component="TextInput" data-zest-note="Search field, empty state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.35-4.35"></path></svg>
+              <span class="addon-search__field-placeholder">Search add-ons</span>
+            </div>
+          </div>
+
+          <div class="addon-search__body">
+
+            
+            <div class="addon-search__section-head">
+              <span class="addon-search__label">Your recent searches</span>
+              <span class="addon-search__clear">Clear</span>
+            </div>
+            <div class="addon-search__row">
+              <span class="addon-search__icon addon-search__icon--recent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+              </span>
+              <span class="addon-search__row-label">chicken</span>
+              
+              <span class="addon-search__fill" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+              </span>
+            </div>
+
+            
+            <div class="addon-search__section-head">
+              <span class="addon-search__label">Trending this week</span>
+            </div>
+            <div class="addon-search__row">
+              <span class="addon-search__icon addon-search__icon--trending" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4v16h16"></path><path d="m7.5 15 3.5-4.5 3 2.5 4-6"></path><path d="M14.5 7H18v3.5"></path></svg>
+              </span>
+              <span class="addon-search__row-label">steak</span>
+            </div>
+            <div class="addon-search__row">
+              <span class="addon-search__icon addon-search__icon--trending" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4v16h16"></path><path d="m7.5 15 3.5-4.5 3 2.5 4-6"></path><path d="M14.5 7H18v3.5"></path></svg>
+              </span>
+              <span class="addon-search__row-label">chicken</span>
+            </div>
+            <div class="addon-search__row">
+              <span class="addon-search__icon addon-search__icon--trending" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4v16h16"></path><path d="m7.5 15 3.5-4.5 3 2.5 4-6"></path><path d="M14.5 7H18v3.5"></path></svg>
+              </span>
+              <span class="addon-search__row-label">salmon</span>
+            </div>
+            <div class="addon-search__row">
+              <span class="addon-search__icon addon-search__icon--trending" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4v16h16"></path><path d="m7.5 15 3.5-4.5 3 2.5 4-6"></path><path d="M14.5 7H18v3.5"></path></svg>
+              </span>
+              <span class="addon-search__row-label">pasta</span>
+            </div>
+          </div>
+
+          
+          <div class="addon-search__keyboard" aria-hidden="true">
+            <div class="addon-search__kb-predictive"><i></i><i></i></div>
+            <div class="addon-search__kb-row">
+              <span class="addon-search__key">q</span><span class="addon-search__key">w</span><span class="addon-search__key">e</span><span class="addon-search__key">r</span><span class="addon-search__key">t</span><span class="addon-search__key">y</span><span class="addon-search__key">u</span><span class="addon-search__key">i</span><span class="addon-search__key">o</span><span class="addon-search__key">p</span>
+            </div>
+            <div class="addon-search__kb-row addon-search__kb-row--home">
+              <span class="addon-search__key">a</span><span class="addon-search__key">s</span><span class="addon-search__key">d</span><span class="addon-search__key">f</span><span class="addon-search__key">g</span><span class="addon-search__key">h</span><span class="addon-search__key">j</span><span class="addon-search__key">k</span><span class="addon-search__key">l</span>
+            </div>
+            <div class="addon-search__kb-row">
+              <span class="addon-search__key addon-search__key--mod">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 5 4 13h4v6h8v-6h4L12 5Z"></path></svg>
+              </span>
+              <span class="addon-search__key">z</span><span class="addon-search__key">x</span><span class="addon-search__key">c</span><span class="addon-search__key">v</span><span class="addon-search__key">b</span><span class="addon-search__key">n</span><span class="addon-search__key">m</span>
+              <span class="addon-search__key addon-search__key--mod">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h12v12H8l-5-6 5-6Z"></path><path d="m12 10 4 4m0-4-4 4" stroke-linecap="round"></path></svg>
+              </span>
+            </div>
+            <div class="addon-search__kb-row">
+              <span class="addon-search__key addon-search__key--num">123</span>
+              <span class="addon-search__key addon-search__key--emoji">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01M15 10h.01"></path><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"></path></svg>
+              </span>
+              <span class="addon-search__key addon-search__key--space">EN DE</span>
+              <span class="addon-search__key addon-search__key--go">search</span>
+            </div>
+            <div class="addon-search__kb-util">
+              
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+
+      
+      
+
+
+      
+
+      
+      
+
+
+      
+      
+
+      
+      
+
+
+      
+      
+
+      
+      
+
+      
+      
+      
+      <nav class="tab-bar" aria-label="Main navigation" data-zest-component="custom" data-zest-note="Native iOS tab bar (UITabBarController)">
+        <button class="tab-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m12 2 8 6v14h-6v-6h-4v6H4V8l8-6Z"></path></svg>
+          <span class="label">Home</span>
+        </button>
+        <button class="tab-item active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h11a3 3 0 0 1 3 3v13H4z"></path><path d="M18 8h2v12h-2M8 9h6M8 13h6"></path></svg>
+          <span class="label">Menu</span>
+          
+        </button>
+        <button class="tab-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 7h-3.126A4 4 0 0 0 12 3.354 4 4 0 0 0 5.126 7H2v6h2v9h16v-9h2V7Zm-9 13h5v-7h-5v7Zm-2-7H6v7h5v-7Z"></path></svg>
+          <span class="label">Free Food</span>
+        </button>
+        <button class="tab-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6 3h12a1 1 0 0 1 1 1v17.382a.5.5 0 0 1-.724.447L12 18.618l-6.276 3.211A.5.5 0 0 1 5 21.382V4a1 1 0 0 1 1-1Z"></path></svg>
+          <span class="label">Cookbook</span>
+        </button>
+        <button class="tab-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"></path><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 0 1 6.3 12.9A7 7 0 0 0 12 14a7 7 0 0 0-6.3 2.9A8 8 0 0 1 12 4Z"></path></svg>
+          <span class="label">Profile</span>
+        </button>
+      </nav>
+
+      
+      <div class="home-indicator" aria-hidden="true"></div>
+
+      
+      
+
+      
+      
+      
+
+      
+      <div class="cat-sheet-backdrop" id="marketFilterBackdrop" hidden=""></div>
+      <div class="cat-sheet" id="marketFilterSheet" role="dialog" aria-modal="true" aria-labelledby="marketFilterTitle" hidden="">
+        <div class="cat-sheet__grabber" aria-hidden="true"></div>
+        <div class="cat-sheet__head">
+          
+          <h2 class="cat-sheet__title" id="marketFilterTitle">Filter</h2>
+          <button type="button" class="cat-sheet__close" id="marketFilterClose" aria-label="Close filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <div class="cat-sheet__body" id="marketFilterBody"></div>
+        <div class="cat-sheet__foot">
+          <button type="button" class="cat-sheet__btn cat-sheet__btn--ghost" id="marketFilterReset">Reset filters</button>
+          <button type="button" class="cat-sheet__btn cat-sheet__btn--primary" id="marketFilterApply">View results</button>
+        </div>
+      </div>
+
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      <section id="premiumAddonsCollection" class="premium-addons-collection" role="dialog" aria-modal="true" aria-labelledby="premiumCollectionTitle" hidden>
+        <div class="premium-nested-hero" aria-hidden="true"><img src="images/premium-addons/truffle-lobster-mac-cheese.jpg" alt=""></div>
+        <button type="button" class="premium-collection-back premium-nested-back" aria-label="Back to Shop Add-ons"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="premium-nested-header" inert>
+          <button type="button" class="premium-collection-back premium-nested-sticky-back" aria-label="Back to Shop Add-ons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+          <h2>A little extra, a lot to love</h2>
+        </div>
+        <div class="premium-collection-scroll">
+          <div class="premium-nested-spacer" aria-hidden="true"></div>
+          <div class="premium-collection-content">
+            <h2 id="premiumCollectionTitle">A little extra, a lot to love</h2>
+            <p>Rich sides and indulgent desserts for your next dinner.</p>
+            <div id="premiumAddonsProducts"></div>
+            <section class="premium-nested-story" aria-labelledby="premiumStoryTitle">
+              <img src="images/premium-addons/decadent-dessert-bundle.jpg" alt="Chocolate lava cakes and cheesecakes">
+              <div><h3 id="premiumStoryTitle">Finish with something special</h3><p>Choose a rich side for dinner or share a selection of cakes and cheesecakes. Explore the add-ons above to find your next extra.</p></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="snackCollection" class="premium-addons-collection" role="dialog" aria-modal="true" aria-labelledby="snackCollectionTitle" hidden>
+        <div class="premium-collection-scroll">
+          <div class="snack-merch-header">
+            <button type="button" class="premium-collection-back" aria-label="Back to Shop Add-ons"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m5.586 12 8.485-8.485 1.414 1.414-7.07 7.07 7.07 7.072-1.414 1.414L5.586 12Z"/></svg></button>
+            <h2 id="snackCollectionTitle">Snack time, sorted</h2>
+          </div>
+          <div id="snackCollectionProducts" role="list"></div>
+        </div>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    </div><iframe id="marketScreenFrame" title="HelloFresh Market prototype" hidden></iframe></div></div>
+      <div class="stage-aside for-section for-section--upsell">
+        <p class="stage-aside__label" id="screenPickerLabel">Screen</p>
+        <div class="idea-picker" role="radiogroup" aria-labelledby="screenPickerLabel">
+          <label class="idea-picker__row"><input type="radio" name="screenPicker" value="upsell" checked><span class="idea-picker__text"><strong>Upsell screen</strong></span></label>
+          <label class="idea-picker__row"><input type="radio" name="screenPicker" value="market"><span class="idea-picker__text"><strong>HelloFresh Market</strong></span></label>
+        </div>
+      <nav id="upsellWidgetJumps" aria-label="Widget jump links">
+        <p class="stage-aside__label">Jump to</p>
+        <p class="stage-aside__jump"><a class="doc-inlink" href="#premiumAddons" data-widget-jump="premiumAddons">Premium widget</a></p>
+        <p class="stage-aside__jump"><a class="doc-inlink" href="#snackBanner" data-widget-jump="snackBanner">Merch widget</a></p>
+      </nav>
+      </div>
+    </div>
+  </main>
+  <script src="shop-addons.js"></script>
+  <script src="premium-addons.js"></script>
+  <script src="snack-banner.js"></script>
+  <script src="pantry-market.js"></script>
+  <script src="pantry-interactions.js"></script>
+  <script src="q1-browse.js"></script>
+  <script src="widget-jumps.js?v=market-widgets-1"></script>
+</body>
+</html>
